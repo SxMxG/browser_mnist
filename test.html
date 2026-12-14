@@ -1,0 +1,20 @@
+<script type="module">
+  import createModule from './mnist.js';
+  const M = await createModule();
+
+  // put the weights file into Emscripten's file system, then load it
+  const bytes = new Uint8Array(await (await fetch('best_weights.bin')).arrayBuffer());
+  M.FS.writeFile('/w.bin', bytes);
+  console.log('layers loaded:', M.ccall('load_model', 'number', ['string'], ['/w.bin']));
+
+  // run one prediction on a blank image, just to see the plumbing work
+  const pixels = new Float64Array(784);           // replace with a real digit later
+  const ptr = M._malloc(784 * 8);                 // 8 bytes per double
+  M.HEAPF64.set(pixels, ptr / 8);
+  console.log('predicted digit:', M._predict(ptr));
+  M._free(ptr);
+
+  // read the 10 output probabilities (the last layer)
+  const last = 9, n = M._layer_size(last), p = M._layer_output(last) / 8;
+  console.log('probabilities:', Array.from(M.HEAPF64.subarray(p, p + n)));
+</script>
