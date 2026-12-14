@@ -1,3 +1,4 @@
+// old version of NeuralNetwork.cpp
 #include <vector>
 #include <cmath>
 #include <iostream>
