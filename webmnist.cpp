@@ -1,0 +1,10 @@
+#include <vector>
+#include <cmath>
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <iterator>
+#include <iomanip>
+#include <fstream>
+#include "Neuron.h"
+#include "ReadMnist.hpp"
